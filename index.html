@@ -364,10 +364,9 @@ ul,ol{list-style:none}
 @media (prefers-reduced-motion:reduce){.wcard{animation:none}}
 
 /* ── awards ───────────────────────────────────────────── */
-.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(24px,3.2vw,36px)}
-@media (max-width:900px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.awards{grid-template-columns:1fr;gap:10px}}
-.acard{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:center;
+.awards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(24px,3.2vw,36px)}
+@media (max-width:480px){.awards{gap:10px}}
+.acard{flex:0 0 calc((100% - 24px)/3);display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:center;
   border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px;text-align:left;
   cursor:pointer;min-width:0;transition:border-color .2s}
 .acard:hover{border-color:var(--goldline)}
@@ -377,7 +376,8 @@ ul,ol{list-style:none}
 .acard .ac-t{display:block;font-size:13.5px;font-weight:800;line-height:1.4}
 .acard .md{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:4px}
 .acard .dt{display:block;font-family:var(--serif);font-size:11.5px;color:var(--gold2);margin-top:5px}
-@media (max-width:480px){.acard{grid-template-columns:88px minmax(0,1fr)}.acard .ph{height:118px}}
+@media (max-width:900px){.acard{flex-basis:calc((100% - 12px)/2)}}
+@media (max-width:480px){.acard{flex-basis:100%;grid-template-columns:88px minmax(0,1fr)}.acard .ph{height:118px}}
 .awards-note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
   font-size:12.5px;line-height:1.75;color:var(--faint)}
 .awards-note b{color:var(--ink2);font-weight:600}
@@ -907,7 +907,6 @@ ul,ol{list-style:none}
     {img:'cert_unica.png', t:'제65회 UNICA 세계영화제', s:'CHALLENGE 디플로마(diplôme) — 폴란드 바르샤바 · 《도전 (CHALLENGE)》 감독', d:'2003'},
     {img:'cert_ukorea.png', t:'UNICA KOREA 영상페스티벌', s:'종합 4위 · 청소년부문 은상 (제26호) — 《도전 (CHALLENGE)》 감독', d:'2003.05.25'},
     {img:'cert_chungwoon.png', t:'청운방송영상제 · 대상', s:'청운대학교 총장상 — 작품 《혼적》', d:'2003.09.25'},
-    {img:'cert_donbosco.png', t:'한국그린영화제 · 대상', s:'한국청소년영상예술협회 — 작품 《도전》', d:'2003'},
     {img:'cert_artist.png', t:'한국예술인복지재단 예술활동증명', s:'분야 방송·연예 — 유효기간 2025.01.10 ~ 2030.01.09', d:'2024.11.11 발급'}
   ];
 
